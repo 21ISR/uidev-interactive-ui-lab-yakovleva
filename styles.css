@@ -171,3 +171,27 @@ footer {
     transform: translateX(-50%);
     white-space: nowrap;
 }
+
+.tooltip img {
+    width: 100%;
+}
+
+.popup-overlay {
+    display: none;
+}
+
+.popup-overlay.show {
+    padding: 2rem;
+    margin: auto auto;
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    background-color: #00000050;
+    .popup {
+        padding: 2rem;
+        border-radius: 1rem;
+        background-color: var(--white);
+    }
+}
