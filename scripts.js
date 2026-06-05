@@ -34,3 +34,5 @@ buttons.forEach((button) => {
         button.classList.add('active')
     })
 })
+
+//tooltip надо наверное
