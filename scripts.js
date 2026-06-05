@@ -23,8 +23,14 @@ headers.forEach((header) => {
     })
 })
 
-const tabId = button.getAttribute('data-tab')
-const targetContent = document.getElementById(tabId)
-document
-    .querySelectorAll('.tab-btn')
-    .forEach((btn) => btn.classList.remove('active'))
+const buttons = document.querySelectorAll('.tab-btn')
+const tabContents = document.querySelectorAll('.tab-content')
+buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+        const tabId = button.getAttribute('data-tab')
+        const targetContent = document.getElementById(tabId)
+        tabContents.forEach((el) => el.classList.remove('active'))
+        targetContent.classList.add('active')
+        button.classList.add('active')
+    })
+})

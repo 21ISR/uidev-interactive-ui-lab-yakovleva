@@ -202,3 +202,14 @@ footer {
     transition: max-height 0.3s ease-out;
 }
 
+.tab-content {
+    background-color: var(--light-gray);
+    padding: 1rem 2rem;
+    margin: 1rem;
+    border-radius: 1rem;
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
