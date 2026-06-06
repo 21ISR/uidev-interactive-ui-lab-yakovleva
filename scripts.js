@@ -2,6 +2,7 @@ const popup = document.querySelector('.popup-overlay')
 const openBtn = document.querySelector('#show-popup')
 const closeBtn = document.querySelector('.popup-close')
 
+//попап
 openBtn.addEventListener('click', () => {
     popup.classList.add('show')
 })
@@ -9,6 +10,7 @@ closeBtn.addEventListener('click', () => {
     popup.classList.remove('show')
 })
 
+//играем на аккордионе
 const headers = document.querySelectorAll('.accordion-header')
 headers.forEach((header) => {
     header.addEventListener('click', () => {
@@ -23,6 +25,7 @@ headers.forEach((header) => {
     })
 })
 
+//таб
 const buttons = document.querySelectorAll('.tab-btn')
 const tabContents = document.querySelectorAll('.tab-content')
 buttons.forEach((button) => {
@@ -36,3 +39,24 @@ buttons.forEach((button) => {
 })
 
 //tooltip надо наверное
+const tooltips = document.querySelectorAll('.tooltip')
+tooltips.forEach((tooltip) => {
+    tooltip.addEventListener('mouseenter', () => {
+        const text = tooltip.querySelector('.tooltip-text')
+        text.style.visibility = 'visible' // или 'inline-block'
+        text.style.opacity = 1
+    })
+    tooltip.addEventListener('mouseleave', () => {
+        const text = tooltip.querySelector('.tooltip-text')
+        text.style.display = 'hidden'
+        text.style.opacity = 0
+    })
+})
+
+//слайдер наверное надо
+const slider = document.querySelectorAll('.slide').length
+slider.forEach((slider) => {
+    slider.addEventListener('click', () => {
+        //
+    })
+})
