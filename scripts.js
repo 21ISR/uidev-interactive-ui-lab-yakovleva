@@ -54,9 +54,15 @@ tooltips.forEach((tooltip) => {
 })
 
 //слайдер наверное надо
-const slider = document.querySelectorAll('.slide').length
-slider.forEach((slider) => {
-    slider.addEventListener('click', () => {
-        //
+const slides = document.querySelectorAll('.slide').length
+const slider = document.querySelector('.slider')
+const sliderBtn = document.querySelectorAll('.slider-arrow')
+let currentSlide = 0
+sliderBtn.forEach((button) => {
+    button.addEventListener('click', () => {
+        const buttId = Number(button.getAttribute('data-index'))
+        currentSlide = (currentSlide + buttId) % slides
+        slider.style.transform = `translateX(-${slider.clientWidth * currentSlide})`
+        
     })
 })
