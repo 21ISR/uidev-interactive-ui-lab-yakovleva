@@ -171,3 +171,100 @@ footer {
     transform: translateX(-50%);
     white-space: nowrap;
 }
+
+.tooltip img {
+    width: 100%;
+}
+
+.popup-overlay {
+    display: none;
+}
+
+.popup-overlay.show {
+    padding: 2rem;
+    margin: auto auto;
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    background-color: #00000050;
+    .popup {
+        padding: 2rem;
+        border-radius: 1rem;
+        background-color: var(--white);
+    }
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.tab-content {
+    background-color: var(--light-gray);
+    padding: 1rem 2rem;
+    margin: 1rem;
+    border-radius: 1rem;
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.slider-container {
+    overflow: hidden;
+    position: relative;
+}
+
+.slider {
+    position: relative;
+    bottom: -15px;
+    display: flex;
+    min-width: 100%;
+    transition: transform 0.5s ease;
+    transform: translateX(0px);
+}
+
+.slider-arrow {
+    background-color: var(--medium-gray);
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    position: absolute;
+    top: 25%;
+    right: 75%;
+}
+
+.slider-arrow-right {
+    right: 20%;
+}
+
+.slide {
+    min-width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+#show-popup {
+    display: flex;
+    justify-content: center;
+}
+
+.slider-dots {
+    margin: 2rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.slider-dot {
+    padding: 5px;
+    background-color: var(--medium-gray);
+    border-radius: 100%;
+}
+
+.slider-dot.active {
+    background-color: var(--dark-gray);
+}
