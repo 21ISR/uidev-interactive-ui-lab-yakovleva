@@ -57,12 +57,27 @@ tooltips.forEach((tooltip) => {
 const slides = document.querySelectorAll('.slide').length
 const slider = document.querySelector('.slider')
 const sliderBtn = document.querySelectorAll('.slider-arrow')
+const dots = document.querySelectorAll('.slider-dot')
 let currentSlide = 0
+
+function changeSlide(index) {
+    if (currentSlide === -1) {currentSlide = 2}
+    slider.style.transform = `translateX(-${slider.clientWidth * currentSlide}px)`
+    dots.forEach((el) => el.classList.remove('active'))
+    dots[currentSlide].classList.add('active')
+}
 sliderBtn.forEach((button) => {
     button.addEventListener('click', () => {
         const buttId = Number(button.getAttribute('data-index'))
         currentSlide = (currentSlide + buttId) % slides
-        slider.style.transform = `translateX(-${slider.clientWidth * currentSlide})`
-        
+        changeSlide()
+    })
+})
+
+dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+        const dotId = Number(dot.getAttribute('data-dot'))
+        currentSlide = dotId
+        changeSlide()
     })
 })
